@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-
+import 'teacher_home.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'firebase_options.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'student_home.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -123,11 +124,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
        }
        if (!mounted) return;
-         ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text('Connexion réussie : $roleFirestore'),
-    ),
-  );
+       if(roleFirestore == 'etudiant'){
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const StudentHome(),
+            ),
+            );
+       }else if (roleFirestore == 'enseignant'){
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const TeacherHome(),
+            ),
+            );
+       }
+         
       
     
     } 
