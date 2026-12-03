@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'qr_scanner.dart';
 
+
 class StudentHome extends StatelessWidget{
   const StudentHome({super.key});
 
@@ -151,10 +152,15 @@ class StudentHome extends StatelessWidget{
                   style: TextStyle(fontSize: 17),
                 ),
                 onPressed: () async {
-                  await FirebaseAuth.instance.signOut();
-                  if(!context.mounted) return;
-                  Navigator.of(context).pop();
-                },
+  await FirebaseAuth.instance.signOut();
+
+  if (!context.mounted) return;
+
+  Navigator.of(context).pushNamedAndRemoveUntil(
+  '/',
+  (route) => false,
+);
+},
 
               ),
             ),

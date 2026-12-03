@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'create_session.dart';
-
+import 'attendance_list.dart';
+import 'attendance_history.dart';
 class TeacherHome extends StatelessWidget{
   const TeacherHome({super.key});
 
@@ -104,14 +105,13 @@ class TeacherHome extends StatelessWidget{
                   'Créer une nouvelle séance de cours',
                 ),
                 onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Liste des présence a développer',
-                        ),
-                        ),
-                  );
-                },
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const AttendanceList(),
+    ),
+  );
+},
               ),
             ),
 
@@ -141,14 +141,13 @@ class TeacherHome extends StatelessWidget{
                   'Consulter les ancies séance ',
                 ),
                 onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Historique a développer',
-                        ),
-                        ),
-                  );
-                },
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const AttendanceHistory(),
+    ),
+  );
+},
               ),
             ),
             const Spacer(),
@@ -169,9 +168,10 @@ class TeacherHome extends StatelessWidget{
                 style: TextStyle(fontSize:17),
                 ),
                 onPressed: () async{
-                  await FirebaseAuth.instance.signOut();
-                  if(!context.mounted) return;
-                  Navigator.of(context).pop();
+                  Navigator.of(context).pushNamedAndRemoveUntil(
+  '/',
+  (route) => false,
+);
                 },
               ),
             ),

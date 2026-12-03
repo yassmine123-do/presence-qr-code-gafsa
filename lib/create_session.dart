@@ -45,14 +45,14 @@ debugPrint('UID UTILISATEUR : ${user?.uid}');
     });
     try {
       final doc = await FirebaseFirestore.instance
-      .collection('sessions')
-      .add({
-        'teacherId': user.uid,
-        'Subject':subjectController.text.trim(),
-        'group':groupController.text.trim(),
-        'createdAt':FieldValue.serverTimestamp(),
-        'status':'active',
-        });
+    .collection('sessions')
+    .add({
+  'teacherId': user.uid,
+  'subject': subjectController.text.trim(),
+  'group': groupController.text.trim(),
+  'createdAt': FieldValue.serverTimestamp(),
+  'status': 'active',
+});
         if (!mounted) return;
         setState(() {
           sessionId = doc.id;
